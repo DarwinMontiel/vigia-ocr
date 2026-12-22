@@ -9,8 +9,12 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import Final
 
+import structlog
+
 from vigia_ocr.dominio.errores import MotorNoDisponible
 from vigia_ocr.puertos import MotorOCR
+
+log = structlog.get_logger(__name__)
 
 
 def _ddddocr() -> MotorOCR:
@@ -49,9 +53,11 @@ def crear_motores(nombres: Sequence[str], *, omitir_no_disponibles: bool = False
             )
         try:
             motores.append(fabrica())
-        except MotorNoDisponible:
+        except MotorNoDisponible as error:
             if not omitir_no_disponibles:
                 raise
+            # Con menos motores la votación pierde acierto: quien opera el bot debe enterarse.
+            log.warning("Motor OCR omitido", motor=nombre, motivo=str(error))
     if not motores:
         raise MotorNoDisponible("Ningún motor OCR está disponible en este entorno")
     return motores

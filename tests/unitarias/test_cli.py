@@ -225,3 +225,26 @@ def test_consultar_con_fecha_invalida_es_error_de_parametro(tmp_path: Path) -> N
     resultado = runner.invoke(cli.app, ["consultar", str(archivo), "--fecha-corte", "12/11/2026"])
     assert resultado.exit_code == 2
     assert "AAAA-MM-DD" in resultado.output
+
+
+def test_un_motor_no_instalado_se_omite_con_aviso(monkeypatch: pytest.MonkeyPatch) -> None:
+    from structlog.testing import capture_logs
+
+    from vigia_ocr.adaptadores import ocr
+    from vigia_ocr.dominio.errores import MotorNoDisponible
+
+    class MotorFalso:
+        nombre = "falso"
+
+        def leer(self, imagen: object) -> str:
+            return ""
+
+    def ausente() -> MotorFalso:
+        raise MotorNoDisponible("falta el binario")
+
+    monkeypatch.setattr(ocr, "FABRICAS", {"falso": MotorFalso, "ausente": ausente})
+    with capture_logs() as registros:
+        motores = ocr.crear_motores(["ausente", "falso"], omitir_no_disponibles=True)
+
+    assert [m.nombre for m in motores] == ["falso"]
+    assert registros[0]["motor"] == "ausente"
