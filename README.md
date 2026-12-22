@@ -114,7 +114,7 @@ en [`sql/001_esquema.sql`](sql/001_esquema.sql).
 
 | Comando | Qué cubre |
 |---|---|
-| `make test` | 151 pruebas unitarias con dobles: dominio, votación, circuit breaker, repositorios, CLI y arquitectura |
+| `make test` | 152 pruebas unitarias con dobles: dominio, votación, circuit breaker, repositorios, CLI y arquitectura |
 | `make test-ocr` | Motores reales (ddddocr y Tesseract) |
 | `make e2e` | El bot real con Selenium + Chrome contra el portal ficticio |
 | `make test-sqlserver` | Repositorio contra SQL Server 2022 |

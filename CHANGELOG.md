@@ -6,6 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Corregido
+- Un motor OCR no instalado se omitía sin aviso y la votación perdía acierto sin que nadie lo
+  notara; ahora queda en el log.
+- El número de fila de los radicados omitidos es el del archivo aunque tenga líneas en blanco.
 - Demo web: cada caso muestra la imagen con el código de su propio expediente; antes el
   radicado y la nota del catálogo aparecían junto a un código al azar de otro estado.
 - `vigia demo-web --motores` valida los nombres (y tolera espacios) en lugar de fallar más

@@ -41,12 +41,15 @@ def leer_radicados(archivo: Path) -> list[Radicado]:
     """Lee la columna ``radicado`` de un CSV. Filas inválidas se reportan y se omiten."""
     radicados: list[Radicado] = []
     with archivo.open(encoding="utf-8-sig", newline="") as manejador:
-        for numero, fila in enumerate(csv.DictReader(manejador), start=2):
+        filas = csv.DictReader(manejador)
+        for fila in filas:
             valor = (fila.get("radicado") or "").strip()
             try:
                 radicados.append(Radicado(valor))
             except ValueError as error:
-                log.warning("Fila omitida", archivo=str(archivo), fila=numero, motivo=str(error))
+                log.warning(
+                    "Fila omitida", archivo=str(archivo), fila=filas.line_num, motivo=str(error)
+                )
     return list(dict.fromkeys(radicados))  # sin duplicados, conservando el orden
 
 
