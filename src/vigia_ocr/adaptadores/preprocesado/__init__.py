@@ -90,7 +90,9 @@ def quitar_componentes(area_minima: int) -> Paso:
         areas = estadisticas[:, cv2.CC_STAT_AREA]
         conservar = np.zeros(cantidad, dtype=bool)
         conservar[1:] = areas[1:] >= area_minima
-        return np.where(conservar[etiquetas], 0, 255).astype(np.uint8)
+        # Índice entero explícito: los tipos de OpenCV admiten también matrices de decimales.
+        indices = np.asarray(etiquetas, dtype=np.intp)
+        return np.where(conservar[indices], 0, 255).astype(np.uint8)
 
     return paso
 
